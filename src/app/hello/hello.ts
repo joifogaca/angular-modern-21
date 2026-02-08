@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component, computed, effect, signal } from '@angular/core';
 
 @Component({
   selector: 'app-hello',
@@ -12,6 +12,14 @@ export class Hello {
 
  protected isDisabled = false;
 
+ protected doubleCount = computed(() => {
+  console.log('doubleCount');
+  return this.count() * 2});
+
+  private readonly countLog = effect(() => {
+    console.log('Count changed',  this.count());
+  })
+
  onClick(){
   console.log('btn foi clicked');
   this.isDisabled = !this.isDisabled;
@@ -22,6 +30,14 @@ export class Hello {
  decreaseCounter() {
 this.count.update(value => value - 1);
 }
+
+getDoubleCount(){
+  console.log('getDoubleCount');
+  return this.count() * 2;
+}
+
+
+
 increateCounter() {
 this.count.update(value => value + 1);
 }
@@ -31,3 +47,5 @@ resetCounter(){
 }
 
 }
+
+
